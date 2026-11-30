@@ -1,67 +1,69 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Clock, FileCheck2 } from 'lucide-react'
+import { Play, Clock, FileCheck2 } from 'lucide-react'
 import type { ExamCourse } from '@/types'
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 interface CourseCardProps {
   course: ExamCourse
+  tone?: 'butter' | 'lavender' | 'lavender-soft' | 'sky'
 }
 
-export function CourseCard({ course }: CourseCardProps) {
+const TONE_CLASSES: Record<NonNullable<CourseCardProps['tone']>, string> = {
+  butter: 'bg-butter text-butter-foreground',
+  lavender: 'bg-lavender text-lavender-foreground',
+  'lavender-soft': 'bg-lavender-soft text-lavender-foreground',
+  sky: 'bg-sky-soft text-foreground',
+}
+
+export function CourseCard({ course, tone = 'butter' }: CourseCardProps) {
   const startingPrice = Math.min(...course.packages.map((p) => p.price))
 
   return (
-    <Card className="group flex flex-col justify-between transition-all duration-150 hover:border-primary/40 hover:shadow-md">
-      <div>
-        <CardHeader className="p-4 pb-2.5 sm:p-5 sm:pb-3">
-          <div className="flex items-center justify-between gap-2 mb-1.5">
-            <Badge variant={course.category === 'FINRA' ? 'accent' : 'secondary'}>
-              {course.category}
-            </Badge>
-            <Badge variant={course.sponsorRequired ? 'outline' : 'success'}>
-              {course.sponsorRequired ? 'Sponsor Req.' : 'No Sponsor'}
-            </Badge>
-          </div>
-          <CardTitle className="text-base sm:text-lg group-hover:text-primary transition-colors">
-            {course.code} — {course.shortTitle.replace(`${course.code} `, '')}
-          </CardTitle>
-          <p className="text-xs sm:text-sm text-muted-foreground pt-0.5 line-clamp-2">
-            {course.tagline}
-          </p>
-        </CardHeader>
-
-        <CardContent className="p-4 pt-0 pb-3 sm:p-5 sm:pt-0 sm:pb-4">
-          <div className="grid grid-cols-2 gap-2 rounded-lg bg-secondary/70 p-2.5 text-xs">
-            <div className="flex items-center gap-1.5 text-foreground">
-              <FileCheck2 className="h-3.5 w-3.5 text-primary shrink-0" />
-              <span>
-                {course.questionCount} Qs • {course.passingScorePercent}%
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5 text-foreground">
-              <Clock className="h-3.5 w-3.5 text-primary shrink-0" />
-              <span>Live: {course.liveClassDays}</span>
-            </div>
-          </div>
-        </CardContent>
-      </div>
-
-      <CardFooter className="flex items-center justify-between border-t border-border/60 p-4 pt-3 sm:px-5">
-        <div className="flex items-baseline gap-1">
-          <span className="text-xs text-muted-foreground">From</span>
-          <span className="font-heading text-lg font-extrabold text-foreground">
+    <div
+      className={cn(
+        'group rounded-3xl p-5 flex flex-col justify-between gap-4 transition-transform duration-150 hover:-translate-y-0.5 shadow-2xs',
+        TONE_CLASSES[tone],
+      )}
+    >
+      <div className="space-y-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <span className="rounded-full bg-background/80 px-2.5 py-0.5 text-[11px] font-bold text-foreground">
+            {course.category}
+          </span>
+          <span className="rounded-full bg-background/80 px-2.5 py-0.5 text-[11px] font-semibold text-foreground">
             ${startingPrice}
           </span>
         </div>
-        <Link to={`/courses/${course.slug}`}>
-          <Button size="sm">
-            Open
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Button>
-        </Link>
-      </CardFooter>
-    </Card>
+
+        <h3 className="font-heading text-xl font-extrabold leading-tight text-foreground">
+          {course.code}
+          <span className="block text-sm font-semibold opacity-80 mt-0.5">
+            {course.shortTitle.replace(`${course.code} `, '')}
+          </span>
+        </h3>
+
+        <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-foreground/80">
+          <span className="inline-flex items-center gap-1 rounded-full bg-background/60 px-2.5 py-1">
+            <FileCheck2 className="h-3.5 w-3.5" />
+            {course.questionCount} Qs • {course.passingScorePercent}%
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-background/60 px-2.5 py-1">
+            <Clock className="h-3.5 w-3.5" />
+            Live: {course.liveClassDays}
+          </span>
+        </div>
+      </div>
+
+      {/* Signature White Pill CTA with Black Circle Play Button */}
+      <Link
+        to={`/courses/${course.slug}`}
+        className="flex items-center justify-between rounded-full bg-background px-4 py-2 text-xs font-bold text-foreground shadow-2xs transition-all group-hover:shadow-sm"
+      >
+        <span>Start Learning</span>
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground">
+          <Play className="h-3 w-3 fill-current ml-0.5" />
+        </span>
+      </Link>
+    </div>
   )
 }

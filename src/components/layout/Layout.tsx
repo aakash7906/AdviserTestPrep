@@ -14,7 +14,7 @@ export function Layout() {
     <DesktopDeviceFrame>
       <div className="flex min-h-svh flex-col bg-background text-foreground">
         <Navbar />
-        <main className="flex-1 pb-20 lg:pb-0">
+        <main className="flex-1 pb-24 lg:pb-0">
           <Outlet />
         </main>
       </div>

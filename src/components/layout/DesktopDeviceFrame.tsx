@@ -73,7 +73,7 @@ export const DesktopDeviceFrame: React.FC<DesktopDeviceFrameProps> = ({ children
     <div
       className="min-h-screen h-screen w-full flex items-center justify-center overflow-hidden relative select-none"
       style={{
-        background: 'linear-gradient(135deg, #DAE9FE 0%, #F6F7FC 48%, #E7E0FF 100%)'
+        background: 'linear-gradient(135deg, #E4CDFF 0%, #F5F3FF 50%, #FEE7A6 100%)'
       }}
     >
       {/* Centered Device Container with Dynamic Fit Scale */}

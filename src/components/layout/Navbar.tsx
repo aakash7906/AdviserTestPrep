@@ -3,7 +3,6 @@ import { Link, NavLink } from 'react-router-dom'
 import {
   Menu,
   X,
-  Phone,
   PlayCircle,
   BookOpen,
   Calendar,
@@ -29,52 +28,36 @@ const NAV_ITEMS = [
 const BOTTOM_NAV_PATHS = new Set(['/', '/courses', '/coaching', '/live-classes'])
 const DRAWER_ITEMS = NAV_ITEMS.filter((item) => !BOTTOM_NAV_PATHS.has(item.to))
 
+const BOTTOM_TABS = [
+  { label: 'Home', to: '/', icon: Home, end: true },
+  { label: 'Courses', to: '/courses', icon: BookOpen, end: false },
+  { label: 'Coaching', to: '/coaching', icon: Users, end: false },
+  { label: 'Live Class', to: '/live-classes', icon: Calendar, end: false },
+]
+
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur-md">
-        {/* Top utility bar on tablet/desktop */}
-        <div className="hidden sm:block bg-secondary border-b border-border/70">
-          <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 text-xs text-muted-foreground sm:px-6">
-            <span>{BRAND.badge} • FINRA & NASAA Exam Prep</span>
-            <div className="flex items-center gap-4">
-              <a
-                href={`tel:${BRAND.phonePrimary}`}
-                className="inline-flex items-center gap-1.5 font-medium text-foreground hover:text-primary transition-colors"
-              >
-                <Phone className="h-3.5 w-3.5 text-primary" />
-                {BRAND.phonePrimary}
-              </a>
-              <Link
-                to="/resources"
-                className="font-semibold text-primary hover:underline"
-              >
-                Watch Free Test Secrets →
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* Main navigation bar */}
+      <header className="sticky top-0 z-40 w-full bg-background/90 backdrop-blur-md border-b border-border/60">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
           <Link
             to="/"
-            className="flex items-center gap-2.5 focus:outline-none"
+            className="flex items-center gap-3 focus:outline-none"
             onClick={() => setMobileOpen(false)}
           >
             <img
               src={BRAND.squareLogoUrl}
               alt={BRAND.name}
-              className="h-10 w-10 rounded-lg object-cover border border-border"
+              className="h-10 w-10 rounded-full object-cover border border-border shadow-2xs"
             />
             <div className="flex flex-col leading-tight">
-              <span className="font-heading text-base font-extrabold tracking-tight text-foreground sm:text-lg">
+              <span className="font-heading text-sm font-extrabold tracking-tight text-foreground sm:text-base">
                 Adviser Test Prep
               </span>
-              <span className="text-[11px] font-medium text-muted-foreground hidden xs:block">
-                Securities License Training
+              <span className="text-[11px] font-medium text-muted-foreground">
+                FINRA & NASAA Prep
               </span>
             </div>
           </Link>
@@ -88,10 +71,10 @@ export function Navbar() {
                 end={item.to === '/'}
                 className={({ isActive }) =>
                   cn(
-                    'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                    'rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors',
                     isActive
-                      ? 'bg-accent text-accent-foreground font-semibold'
-                      : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+                      ? 'bg-primary text-primary-foreground font-semibold'
+                      : 'text-muted-foreground hover:bg-muted hover:text-foreground',
                   )
                 }
               >
@@ -103,7 +86,9 @@ export function Navbar() {
           {/* Actions */}
           <div className="flex items-center gap-2">
             <Link to="/courses" className="hidden sm:inline-flex">
-              <Button size="sm">Choose Exam</Button>
+              <Button size="sm" className="rounded-full">
+                Choose Exam
+              </Button>
             </Link>
 
             <button
@@ -111,14 +96,14 @@ export function Navbar() {
               onClick={() => setMobileOpen((v) => !v)}
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-background text-foreground hover:bg-secondary lg:hidden cursor-pointer"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground hover:bg-muted lg:hidden cursor-pointer transition-colors"
             >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Mobile Hamburger Drawer (only items NOT in bottom bar) */}
         {mobileOpen && (
           <div className="border-t border-border bg-background px-4 pb-5 pt-3 lg:hidden">
             <nav className="grid grid-cols-2 gap-2" aria-label="Mobile Navigation">
@@ -126,14 +111,13 @@ export function Navbar() {
                 <NavLink
                   key={item.to}
                   to={item.to}
-                  end={item.to === '/'}
                   onClick={() => setMobileOpen(false)}
                   className={({ isActive }) =>
                     cn(
-                      'flex items-center rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-colors',
+                      'flex items-center rounded-2xl border px-3.5 py-2.5 text-sm font-medium transition-colors',
                       isActive
-                        ? 'border-primary/30 bg-accent text-accent-foreground font-semibold'
-                        : 'border-border bg-card text-foreground hover:bg-secondary',
+                        ? 'border-primary bg-lavender-soft text-foreground font-semibold'
+                        : 'border-border bg-card text-foreground hover:bg-muted',
                     )
                   }
                 >
@@ -143,13 +127,13 @@ export function Navbar() {
             </nav>
             <div className="mt-3 grid grid-cols-2 gap-2">
               <Link to="/resources" onClick={() => setMobileOpen(false)}>
-                <Button variant="secondary" className="w-full" size="sm">
-                  <PlayCircle className="h-4 w-4 text-primary" />
-                  Free Test Secrets
+                <Button variant="secondary" className="w-full rounded-full" size="sm">
+                  <PlayCircle className="h-4 w-4" />
+                  Test Secrets
                 </Button>
               </Link>
               <Link to="/contact" onClick={() => setMobileOpen(false)}>
-                <Button className="w-full" size="sm">
+                <Button className="w-full rounded-full" size="sm">
                   <MessageSquare className="h-4 w-4" />
                   Contact Us
                 </Button>
@@ -159,61 +143,33 @@ export function Navbar() {
         )}
       </header>
 
-      {/* Mobile Bottom Quick-Action Bar */}
+      {/* Floating Pill Bottom Navigation (Inspired by Reference UI) */}
       <nav
         aria-label="Mobile Quick Navigation"
-        className="fixed bottom-0 inset-x-0 z-40 border-t border-border bg-background/95 backdrop-blur-md lg:hidden"
+        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 lg:hidden"
       >
-        <div className="grid grid-cols-4 h-15">
-          <NavLink
-            to="/"
-            end
-            className={({ isActive }) =>
-              cn(
-                'flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium',
-                isActive ? 'text-primary font-semibold' : 'text-muted-foreground',
-              )
-            }
-          >
-            <Home className="h-4 w-4" />
-            <span>Home</span>
-          </NavLink>
-          <NavLink
-            to="/courses"
-            className={({ isActive }) =>
-              cn(
-                'flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium',
-                isActive ? 'text-primary font-semibold' : 'text-muted-foreground',
-              )
-            }
-          >
-            <BookOpen className="h-4 w-4" />
-            <span>Courses</span>
-          </NavLink>
-          <NavLink
-            to="/coaching"
-            className={({ isActive }) =>
-              cn(
-                'flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium',
-                isActive ? 'text-primary font-semibold' : 'text-muted-foreground',
-              )
-            }
-          >
-            <Users className="h-4 w-4" />
-            <span>Coaching</span>
-          </NavLink>
-          <NavLink
-            to="/live-classes"
-            className={({ isActive }) =>
-              cn(
-                'flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium',
-                isActive ? 'text-primary font-semibold' : 'text-muted-foreground',
-              )
-            }
-          >
-            <Calendar className="h-4 w-4" />
-            <span>Live Class</span>
-          </NavLink>
+        <div className="flex items-center gap-1.5 rounded-full border border-border/80 bg-background/90 backdrop-blur-lg p-1.5 shadow-lg">
+          {BOTTOM_TABS.map((tab) => {
+            const Icon = tab.icon
+            return (
+              <NavLink
+                key={tab.to}
+                to={tab.to}
+                end={tab.end}
+                aria-label={tab.label}
+                className={({ isActive }) =>
+                  cn(
+                    'flex h-11 w-11 items-center justify-center rounded-full transition-all duration-150',
+                    isActive
+                      ? 'bg-primary text-primary-foreground shadow-sm scale-105'
+                      : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+                  )
+                }
+              >
+                <Icon className="h-5 w-5" />
+              </NavLink>
+            )
+          })}
         </div>
       </nav>
     </>

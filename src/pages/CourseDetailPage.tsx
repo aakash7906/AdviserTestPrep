@@ -3,12 +3,11 @@ import { useParams, Link } from 'react-router-dom'
 import {
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   Clock,
-  FileCheck2,
   ShieldCheck,
   Sparkles,
-  UserCheck,
 } from 'lucide-react'
 import { BRAND, EXAM_COURSES } from '@/data/adviserData'
 import { Badge } from '@/components/ui/badge'
@@ -54,11 +53,8 @@ export function CourseDetailPage() {
         <h1 className="font-heading text-2xl font-bold text-foreground">
           Course Not Found
         </h1>
-        <p className="text-sm text-muted-foreground">
-          We could not find that licensing exam course.
-        </p>
         <Link to="/courses">
-          <Button>Back to All Courses</Button>
+          <Button className="rounded-full">Back to Courses</Button>
         </Link>
       </div>
     )
@@ -71,7 +67,7 @@ export function CourseDetailPage() {
   const handleContinueToReview = (e: React.FormEvent) => {
     e.preventDefault()
     if (!form.firstName.trim() || !form.lastName.trim() || !form.email.trim()) {
-      setFormError('Please enter your first name, last name, and email address.')
+      setFormError('Please enter your first name, last name, and email.')
       return
     }
     if (!form.email.includes('@')) {
@@ -83,118 +79,123 @@ export function CourseDetailPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 space-y-10">
-      {/* Breadcrumb */}
-      <div>
+    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10 space-y-6">
+      {/* Top Bar (Inspired by Screen 2) */}
+      <div className="flex items-center justify-between">
         <Link
           to="/courses"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+          aria-label="Back to courses"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground hover:bg-muted transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
-          All Securities Courses
         </Link>
+        <div className="flex items-center gap-2">
+          <Badge variant="secondary">{course.category}</Badge>
+          <Badge variant={course.sponsorRequired ? 'outline' : 'success'}>
+            {course.sponsorRequired ? 'Sponsor Req.' : 'No Sponsor'}
+          </Badge>
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
-        {/* Left Column: Course Overview, Exam Specs, X-Ray Sample */}
-        <div className="lg:col-span-7 space-y-6">
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="accent">{course.category} Exam</Badge>
-              <Badge variant={course.sponsorRequired ? 'outline' : 'success'}>
-                {course.sponsorRequired ? 'FINRA Sponsor Required' : 'No Sponsor Needed'}
-              </Badge>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
+        {/* Left Column */}
+        <div className="lg:col-span-7 space-y-5">
+          <h1 className="font-heading text-2xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+            {course.title}
+          </h1>
+
+          {/* Lavender Hero Card (Inspired by Screen 2) */}
+          <div className="rounded-3xl bg-lavender p-5 text-lavender-foreground space-y-2">
+            <div className="flex items-center justify-between text-xs font-bold">
+              <span>{course.code} Prep</span>
+              <span>{course.passingScorePercent}% Passing Score</span>
             </div>
-            <h1 className="font-heading text-2xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-              {course.title}
-            </h1>
-            <p className="text-base text-muted-foreground leading-relaxed">
+            <p className="text-sm leading-relaxed text-foreground/90">
               {course.description}
             </p>
           </div>
 
-          {/* Exam Specs Grid */}
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-xl border border-border bg-secondary/50 p-3.5">
-              <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                <FileCheck2 className="h-3.5 w-3.5 text-primary" />
-                Questions
-              </div>
-              <div className="mt-1 font-heading text-lg font-bold text-foreground">
-                {course.questionCount} (+{course.pretestCount})
-              </div>
-            </div>
-            <div className="rounded-xl border border-border bg-secondary/50 p-3.5">
-              <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                <CheckCircle2 className="h-3.5 w-3.5 text-success" />
-                Passing Score
-              </div>
-              <div className="mt-1 font-heading text-lg font-bold text-foreground">
-                {course.passingScorePercent}% ({course.passingCorrectCount})
+          {/* Two Side-by-Side Stat Pills (Screen 2 style) */}
+          <div className="grid grid-cols-2 gap-3">
+            <div className="flex items-center gap-2.5 rounded-2xl border border-border bg-card p-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted text-foreground">
+                <Clock className="h-4 w-4" />
+              </span>
+              <div className="text-xs">
+                <div className="font-bold text-foreground">
+                  {course.recommendedStudyHours}
+                </div>
+                <div className="text-muted-foreground">Study Plan</div>
               </div>
             </div>
-            <div className="rounded-xl border border-border bg-secondary/50 p-3.5">
-              <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                <Clock className="h-3.5 w-3.5 text-primary" />
-                Study Plan
-              </div>
-              <div className="mt-1 font-heading text-lg font-bold text-foreground">
-                {course.recommendedStudyHours}
-              </div>
-            </div>
-            <div className="rounded-xl border border-border bg-secondary/50 p-3.5">
-              <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                <UserCheck className="h-3.5 w-3.5 text-primary" />
-                Live Class
-              </div>
-              <div className="mt-1 font-heading text-lg font-bold text-foreground">
-                {course.liveClassDays}
+            <div className="flex items-center gap-2.5 rounded-2xl border border-border bg-card p-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted text-foreground">
+                <BookOpen className="h-4 w-4" />
+              </span>
+              <div className="text-xs">
+                <div className="font-bold text-foreground">
+                  {course.questionCount} Questions
+                </div>
+                <div className="text-muted-foreground">
+                  Live: {course.liveClassDays}
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="rounded-xl border border-border bg-card p-5 space-y-3">
-            <h2 className="font-heading text-lg font-bold text-foreground">
-              What Is Included
+          {/* Included Features List */}
+          <div className="space-y-2.5">
+            <h2 className="font-heading text-base font-extrabold text-foreground">
+              Included in {course.code}
             </h2>
-            <p className="text-xs text-muted-foreground">
-              Prerequisite note: {course.prerequisiteNote}
-            </p>
-            <ul className="space-y-2.5 pt-1">
-              {course.includedFeatures.map((feat) => (
-                <li key={feat} className="flex items-start gap-2.5 text-sm text-foreground">
-                  <CheckCircle2 className="h-4 w-4 text-success shrink-0 mt-0.5" />
-                  <span>{feat}</span>
-                </li>
+            <div className="space-y-2">
+              {course.includedFeatures.map((feat, idx) => (
+                <div
+                  key={feat}
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-card p-3.5 text-xs sm:text-sm"
+                >
+                  <div className="flex items-center gap-3">
+                    <span
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl font-bold text-xs ${
+                        idx % 2 === 0 ? 'bg-mint-soft' : 'bg-lavender-soft'
+                      }`}
+                    >
+                      0{idx + 1}
+                    </span>
+                    <span className="font-medium text-foreground">{feat}</span>
+                  </div>
+                  <CheckCircle2 className="h-4 w-4 text-success shrink-0" />
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
 
-          {/* Interactive X-Ray Question Preview */}
-          <Card className="border-primary/20">
-            <CardHeader className="pb-3">
-              <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-primary" />
-                <span className="text-xs font-bold uppercase tracking-wider text-primary">
-                  Sample {course.code} “X-Ray” Question
-                </span>
+          {/* Interactive X-Ray Question */}
+          <Card className="rounded-3xl border-border">
+            <CardHeader className="p-4 pb-2">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-foreground">
+                <Sparkles className="h-4 w-4" />
+                <span>Sample {course.code} X-Ray Question</span>
               </div>
-              <CardTitle className="text-base sm:text-lg pt-1">
+              <CardTitle className="text-sm sm:text-base pt-1">
                 {course.xraySample.question}
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-3">
+            <CardContent className="p-4 pt-2 space-y-2.5">
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {course.xraySample.options.map((opt, idx) => {
                   const chosen = selectedXrayAnswer === idx
                   const correct = idx === course.xraySample.correctIndex
                   const revealed = selectedXrayAnswer !== null
 
-                  let cls =
-                    'border-border bg-background hover:border-primary/50 hover:bg-secondary'
+                  let cls = 'border-border bg-muted/40 hover:bg-muted'
                   if (revealed) {
-                    if (correct) cls = 'border-success bg-success-soft text-success-foreground font-semibold'
-                    else if (chosen) cls = 'border-destructive bg-destructive/10 text-destructive font-semibold'
+                    if (correct)
+                      cls =
+                        'border-success bg-success-soft text-success-foreground font-semibold'
+                    else if (chosen)
+                      cls =
+                        'border-destructive bg-destructive/10 text-destructive font-semibold'
                   }
 
                   return (
@@ -202,7 +203,7 @@ export function CourseDetailPage() {
                       key={opt}
                       type="button"
                       onClick={() => setSelectedXrayAnswer(idx)}
-                      className={`rounded-lg border p-3 text-left text-xs sm:text-sm transition-colors cursor-pointer ${cls}`}
+                      className={`rounded-xl border p-3 text-left text-xs transition-colors cursor-pointer ${cls}`}
                     >
                       <strong className="mr-1.5">
                         {String.fromCharCode(65 + idx)}.
@@ -213,7 +214,7 @@ export function CourseDetailPage() {
                 })}
               </div>
               {selectedXrayAnswer !== null && (
-                <div className="rounded-lg bg-accent/70 p-3.5 text-xs sm:text-sm text-foreground leading-relaxed">
+                <div className="rounded-xl bg-lavender-soft p-3 text-xs text-foreground leading-relaxed">
                   {course.xraySample.xrayInsight}
                 </div>
               )}
@@ -221,28 +222,25 @@ export function CourseDetailPage() {
           </Card>
         </div>
 
-        {/* Right Column: Interactive Enrollment Workflow */}
-        <div className="lg:col-span-5 lg:sticky lg:top-24">
-          <Card className="border-primary/30 shadow-md">
-            <CardHeader className="border-b border-border/70 bg-secondary/40">
+        {/* Right Column: Enrollment Card */}
+        <div className="lg:col-span-5 lg:sticky lg:top-20">
+          <Card className="rounded-3xl border-border shadow-sm overflow-hidden">
+            <CardHeader className="bg-lavender-soft/70 border-b border-border/60 p-5">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-lg">
-                  {step === 'confirmed'
-                    ? 'Enrollment Confirmed'
-                    : `Enroll in ${course.code}`}
+                <CardTitle className="text-base">
+                  {step === 'confirmed' ? 'Enrolled!' : `Enroll in ${course.code}`}
                 </CardTitle>
-                <Badge variant="accent">Instant 24/7 Access</Badge>
+                <Badge variant="default">24/7 Access</Badge>
               </div>
-              <p className="text-xs text-muted-foreground">
-                Includes 1-hour Custom Coaching Session ($100 value)
+              <p className="text-xs text-foreground/80">
+                Includes 1-hr Custom Coaching ($100 value)
               </p>
             </CardHeader>
 
-            <CardContent className="p-5 sm:p-6">
+            <CardContent className="p-5">
               {step === 'select' && (
-                <div className="space-y-5">
-                  <div className="space-y-2.5">
-                    <Label>1. Choose Your Package</Label>
+                <div className="space-y-4">
+                  <div className="space-y-2">
                     {course.packages.map((pkg) => {
                       const active = pkg.id === activePkg.id
                       return (
@@ -250,29 +248,22 @@ export function CourseDetailPage() {
                           key={pkg.id}
                           type="button"
                           onClick={() => setSelectedPkgId(pkg.id)}
-                          className={`w-full rounded-xl border p-4 text-left transition-all cursor-pointer ${
+                          className={`w-full rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
                             active
-                              ? 'border-primary bg-accent/50 ring-1 ring-primary'
-                              : 'border-border bg-background hover:bg-secondary/50'
+                              ? 'border-primary bg-butter/60 ring-1 ring-primary'
+                              : 'border-border bg-background hover:bg-muted/50'
                           }`}
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div>
-                              <div className="flex items-center gap-2">
-                                <span className="font-heading text-sm font-bold text-foreground">
-                                  {pkg.name}
-                                </span>
-                                {pkg.popular && (
-                                  <Badge variant="default" className="text-[10px]">
-                                    Most Popular
-                                  </Badge>
-                                )}
-                              </div>
-                              <p className="mt-1 text-xs text-muted-foreground">
+                              <span className="font-heading text-sm font-bold text-foreground">
+                                {pkg.name}
+                              </span>
+                              <p className="mt-0.5 text-xs text-muted-foreground">
                                 {pkg.subtitle}
                               </p>
                             </div>
-                            <span className="font-heading text-lg font-extrabold text-foreground">
+                            <span className="font-heading text-base font-extrabold text-foreground">
                               ${pkg.price}
                             </span>
                           </div>
@@ -281,27 +272,23 @@ export function CourseDetailPage() {
                     })}
                   </div>
 
-                  {/* Optional Add-on */}
-                  <label className="flex items-start gap-3 rounded-xl border border-border p-3.5 cursor-pointer hover:bg-secondary/40 transition-colors">
-                    <input
-                      type="checkbox"
-                      checked={addPrintedWorkbook}
-                      onChange={(e) => setAddPrintedWorkbook(e.target.checked)}
-                      className="mt-1 h-4 w-4 accent-primary"
-                    />
-                    <div className="flex-1 text-xs">
-                      <div className="flex items-center justify-between font-semibold text-foreground">
-                        <span>Add Printed Outline & Workbook (Shipped)</span>
-                        <span>+$29</span>
-                      </div>
-                      <p className="text-muted-foreground mt-0.5">
-                        Print-at-home PDF is already included free.
-                      </p>
+                  <label className="flex items-center justify-between rounded-2xl border border-border p-3 cursor-pointer hover:bg-muted/40">
+                    <div className="flex items-center gap-2.5 text-xs">
+                      <input
+                        type="checkbox"
+                        checked={addPrintedWorkbook}
+                        onChange={(e) => setAddPrintedWorkbook(e.target.checked)}
+                        className="h-4 w-4 accent-primary"
+                      />
+                      <span className="font-semibold text-foreground">
+                        Shipped Printed Workbook
+                      </span>
                     </div>
+                    <span className="text-xs font-bold text-foreground">+$29</span>
                   </label>
 
-                  <div className="flex items-center justify-between border-t border-border pt-4">
-                    <span className="text-sm font-medium text-muted-foreground">
+                  <div className="flex items-center justify-between border-t border-border pt-3">
+                    <span className="text-xs font-medium text-muted-foreground">
                       Total
                     </span>
                     <span className="font-heading text-2xl font-extrabold text-foreground">
@@ -311,19 +298,19 @@ export function CourseDetailPage() {
 
                   <Button
                     size="lg"
-                    className="w-full"
+                    className="w-full rounded-full"
                     onClick={() => setStep('details')}
                   >
-                    Continue to Candidate Details
+                    Continue
                     <ArrowRight className="h-4 w-4" />
                   </Button>
                 </div>
               )}
 
               {step === 'details' && (
-                <form onSubmit={handleContinueToReview} className="space-y-4">
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div className="space-y-1.5">
+                <form onSubmit={handleContinueToReview} className="space-y-3.5">
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div className="space-y-1">
                       <Label htmlFor="firstName">First Name *</Label>
                       <Input
                         id="firstName"
@@ -334,7 +321,7 @@ export function CourseDetailPage() {
                         placeholder="Jane"
                       />
                     </div>
-                    <div className="space-y-1.5">
+                    <div className="space-y-1">
                       <Label htmlFor="lastName">Last Name *</Label>
                       <Input
                         id="lastName"
@@ -347,8 +334,8 @@ export function CourseDetailPage() {
                     </div>
                   </div>
 
-                  <div className="space-y-1.5">
-                    <Label htmlFor="email">Email Address *</Label>
+                  <div className="space-y-1">
+                    <Label htmlFor="email">Email *</Label>
                     <Input
                       id="email"
                       type="email"
@@ -358,46 +345,21 @@ export function CourseDetailPage() {
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div className="space-y-1.5">
-                      <Label htmlFor="phone">Phone (Optional)</Label>
-                      <Input
-                        id="phone"
-                        type="tel"
-                        value={form.phone}
-                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                        placeholder="(555) 123-4567"
-                      />
-                    </div>
-                    <div className="space-y-1.5">
-                      <Label htmlFor="targetDate">Target Exam Date</Label>
-                      <Input
-                        id="targetDate"
-                        type="date"
-                        value={form.targetDate}
-                        onChange={(e) =>
-                          setForm({ ...form, targetDate: e.target.value })
-                        }
-                      />
-                    </div>
-                  </div>
-
                   {formError && (
                     <p className="text-xs font-medium text-destructive">{formError}</p>
                   )}
 
-                  <div className="flex gap-2.5 pt-2">
+                  <div className="flex gap-2 pt-1">
                     <Button
                       type="button"
                       variant="outline"
                       onClick={() => setStep('select')}
-                      className="flex-1"
+                      className="flex-1 rounded-full"
                     >
                       Back
                     </Button>
-                    <Button type="submit" className="flex-1">
-                      Review Order
-                      <ArrowRight className="h-4 w-4" />
+                    <Button type="submit" className="flex-1 rounded-full">
+                      Review
                     </Button>
                   </div>
                 </form>
@@ -405,108 +367,71 @@ export function CourseDetailPage() {
 
               {step === 'review' && (
                 <div className="space-y-4">
-                  <div className="rounded-xl border border-border bg-secondary/50 p-4 space-y-2 text-sm">
+                  <div className="rounded-2xl bg-muted/60 p-4 space-y-2 text-xs">
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Course:</span>
-                      <span className="font-semibold text-foreground">{course.code}</span>
+                      <span className="font-bold">{course.code}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Package:</span>
-                      <span className="font-semibold text-foreground">
-                        {activePkg.name}
-                      </span>
+                      <span className="font-bold">{activePkg.name}</span>
                     </div>
-                    {addPrintedWorkbook && (
-                      <div className="flex justify-between">
-                        <span className="text-muted-foreground">Printed Workbook:</span>
-                        <span className="font-semibold text-foreground">$29</span>
-                      </div>
-                    )}
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Candidate:</span>
-                      <span className="font-semibold text-foreground">
+                      <span className="font-bold">
                         {form.firstName} {form.lastName}
                       </span>
                     </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Email:</span>
-                      <span className="font-semibold text-foreground">{form.email}</span>
-                    </div>
-                    <div className="flex justify-between border-t border-border pt-2 font-heading text-base font-extrabold text-foreground">
-                      <span>Total Due:</span>
+                    <div className="flex justify-between border-t border-border pt-2 font-heading text-sm font-extrabold">
+                      <span>Total:</span>
                       <span>${total}</span>
                     </div>
                   </div>
-
-                  <p className="text-[11px] text-muted-foreground leading-relaxed">
-                    Prototype Preview: No real payment is processed in this frontend
-                    demonstration.
-                  </p>
-
-                  <div className="flex gap-2.5">
+                  <div className="flex gap-2">
                     <Button
                       type="button"
                       variant="outline"
                       onClick={() => setStep('details')}
-                      className="flex-1"
+                      className="flex-1 rounded-full"
                     >
                       Edit
                     </Button>
                     <Button
                       type="button"
                       onClick={() => setStep('confirmed')}
-                      className="flex-1"
+                      className="flex-1 rounded-full"
                     >
-                      Complete Enrollment
+                      Confirm
                     </Button>
                   </div>
                 </div>
               )}
 
               {step === 'confirmed' && (
-                <div className="space-y-4 text-center py-2">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-success-soft text-success">
-                    <CheckCircle2 className="h-6 w-6" />
+                <div className="space-y-3 text-center py-2">
+                  <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-mint-soft text-success">
+                    <CheckCircle2 className="h-5 w-5" />
                   </div>
-                  <div className="space-y-1">
-                    <h3 className="font-heading text-lg font-bold text-foreground">
-                      You’re Ready to Study, {form.firstName}!
-                    </h3>
-                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                      Your simulated enrollment for{' '}
-                      <strong>{activePkg.name}</strong> has been confirmed for{' '}
-                      <strong>{form.email}</strong>.
-                    </p>
+                  <h3 className="font-heading text-base font-bold text-foreground">
+                    Ready to Study, {form.firstName}!
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    Simulated enrollment confirmed for <strong>{form.email}</strong>.
+                  </p>
+                  <div className="rounded-xl bg-lavender-soft p-3 text-left text-xs flex items-center gap-2">
+                    <ShieldCheck className="h-4 w-4 text-success shrink-0" />
+                    <span>Your free 1-hr coaching session is unlocked.</span>
                   </div>
-                  <div className="rounded-xl border border-border bg-secondary/50 p-3.5 text-left text-xs text-muted-foreground space-y-1">
-                    <div className="flex items-center gap-1.5 font-semibold text-foreground">
-                      <ShieldCheck className="h-4 w-4 text-success" />
-                      Next Step: Claim Your Free 1-Hour Coaching
-                    </div>
-                    <p>
-                      Schedule your complimentary 1-hour Custom Coaching Session before
-                      your exam date.
-                    </p>
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <Link to="/coaching">
-                      <Button className="w-full">Schedule Free Coaching</Button>
-                    </Link>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => setStep('select')}
-                    >
-                      Start Another Enrollment
-                    </Button>
-                  </div>
+                  <Link to="/coaching" className="block">
+                    <Button className="w-full rounded-full">Schedule Coaching</Button>
+                  </Link>
                 </div>
               )}
             </CardContent>
           </Card>
 
-          <p className="mt-3 text-center text-xs text-muted-foreground">
-            Questions? Call {BRAND.phonePrimary} or email {BRAND.emailCoach}
+          <p className="mt-3 text-center text-[11px] text-muted-foreground">
+            Questions? {BRAND.phonePrimary} • {BRAND.emailCoach}
           </p>
         </div>
       </div>
