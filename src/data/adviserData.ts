@@ -8,7 +8,7 @@ import type {
 export const BRAND = {
   name: 'Adviser Test Prep',
   tagline: 'Securities License Training That Sticks',
-  badge: '#1 First-Time Pass Leader',
+  badge: 'First-Time Pass Leader',
   logoUrl: '/Adviser-Test-Prep-Logo-1.jpg',
   squareLogoUrl: '/Adviser-Test-Prep-Logo-1.jpg',
   freeTestSecretsVideoUrl:

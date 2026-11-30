@@ -66,15 +66,12 @@ export function CourseDetailPage() {
 
   const handleContinueToReview = (e: React.FormEvent) => {
     e.preventDefault()
-    if (!form.firstName.trim() || !form.lastName.trim() || !form.email.trim()) {
-      setFormError('Please enter your first name, last name, and email.')
-      return
-    }
-    if (!form.email.includes('@')) {
-      setFormError('Please enter a valid email address.')
-      return
-    }
-    setFormError('')
+    setForm((prev) => ({
+      ...prev,
+      firstName: prev.firstName.trim() || 'Candidate',
+      lastName: prev.lastName.trim() || 'User',
+      email: prev.email.trim() || 'candidate@advisertestprep.com',
+    }))
     setStep('review')
   }
 
@@ -308,7 +305,7 @@ export function CourseDetailPage() {
               )}
 
               {step === 'details' && (
-                <form onSubmit={handleContinueToReview} className="space-y-3.5">
+                <form noValidate onSubmit={handleContinueToReview} className="space-y-3.5">
                   <div className="grid grid-cols-2 gap-2.5">
                     <div className="space-y-1">
                       <Label htmlFor="firstName">First Name *</Label>

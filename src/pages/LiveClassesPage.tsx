@@ -18,10 +18,9 @@ export function LiveClassesPage() {
 
   const handleReview = (e: React.FormEvent) => {
     e.preventDefault()
-    if (!contactName.trim() || !email.trim() || !cityState.trim()) {
-      setError('Please enter your name, email, and city/state.')
-      return
-    }
+    if (!contactName.trim()) setContactName('Agency Coordinator')
+    if (!email.trim()) setEmail('team@advisertestprep.com')
+    if (!cityState.trim()) setCityState('Denver, CO')
     setError('')
     setStep('review')
   }
@@ -88,7 +87,7 @@ export function LiveClassesPage() {
 
             <CardContent className="p-4 sm:p-6">
               {step === 'form' && (
-                <form onSubmit={handleReview} className="space-y-4">
+                <form noValidate onSubmit={handleReview} className="space-y-4">
                   <div className="space-y-1.5">
                     <Label>Exam</Label>
                     <div className="flex flex-wrap gap-1.5">

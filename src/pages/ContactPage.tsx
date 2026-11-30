@@ -36,10 +36,8 @@ export function ContactPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    if (!firstName.trim() || !lastName.trim() || !email.trim()) {
-      setError('Please enter your name and email address.')
-      return
-    }
+    if (!firstName.trim()) setFirstName('Guest')
+    if (!email.trim()) setEmail('guest@advisertestprep.com')
     setError('')
     setSubmitted(true)
   }
@@ -106,7 +104,7 @@ export function ContactPage() {
               </Button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form noValidate onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="space-y-1">
                   <Label htmlFor="ct-first">First Name *</Label>

@@ -2,64 +2,64 @@
 
 /*
  * Centralized Design System & Semantic Color Tokens for Adviser Test Prep
- * Palette from attached design reference:
- *   Lavender Soft: #E4CDFF | Lavender Primary: #C9AAFB
- *   White: #FFFFFF | Ink Black: #000000 | Butter Yellow: #FEE7A6
+ * Brand palette derived from advisertestprep.com:
+ *   Primary Blue: #046bd2 | Hover Blue: #045cb4
+ *   Slate Ink: #1e293b | Body: #334155 | Ice Surface: #f0f5fa
  * Updating CSS variables below updates the entire application theme.
  */
 
 :root {
   --background: #ffffff;
-  --foreground: #000000;
+  --foreground: #1e293b;
 
   --card: #ffffff;
-  --card-foreground: #000000;
+  --card-foreground: #1e293b;
 
   --popover: #ffffff;
-  --popover-foreground: #000000;
+  --popover-foreground: #1e293b;
 
-  --primary: #000000;
-  --primary-hover: #1f1f23;
+  --primary: #046bd2;
+  --primary-hover: #045cb4;
   --primary-foreground: #ffffff;
 
-  --secondary: #e4cdff;
-  --secondary-foreground: #000000;
+  --secondary: #f0f5fa;
+  --secondary-foreground: #1e293b;
 
-  --muted: #f4f4f6;
-  --muted-foreground: #64646e;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
 
-  --accent: #c9aafb;
-  --accent-foreground: #000000;
+  --accent: #e0effe;
+  --accent-foreground: #045cb4;
 
-  --butter: #fee7a6;
-  --butter-foreground: #000000;
+  --butter: #f0f5fa;
+  --butter-foreground: #1e293b;
 
-  --lavender: #c9aafb;
-  --lavender-soft: #e4cdff;
-  --lavender-foreground: #000000;
+  --lavender: #e0effe;
+  --lavender-soft: #f0f5fa;
+  --lavender-foreground: #1e293b;
 
-  --mint-soft: #e6f6ec;
-  --blush-soft: #fce8f3;
-  --sky-soft: #e2f1fe;
+  --mint-soft: #f0f5fa;
+  --blush-soft: #e0effe;
+  --sky-soft: #f1f5f9;
 
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
 
-  --success: #16a34a;
-  --success-soft: #e6f6ec;
+  --success: #15803d;
+  --success-soft: #dcfce7;
   --success-foreground: #14532d;
 
   --warning: #b45309;
-  --warning-soft: #fee7a6;
+  --warning-soft: #fef3c7;
   --warning-foreground: #78350f;
 
-  --inverted: #000000;
-  --inverted-foreground: #ffffff;
+  --inverted: #0f172a;
+  --inverted-foreground: #f8fafc;
 
-  --border: #e5e5ea;
-  --input: #e5e5ea;
-  --ring: #c9aafb;
-  --outline: #a1a1aa;
+  --border: #d1d5db;
+  --input: #cbd5e1;
+  --ring: #046bd2;
+  --outline: #94a3b8;
 
   --radius: 1rem;
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;

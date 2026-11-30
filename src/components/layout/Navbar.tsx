@@ -98,11 +98,38 @@ export function Navbar() {
             </button>
           </div>
         </div>
+      </header>
 
-        {/* Mobile Hamburger Drawer (only items NOT in bottom bar) */}
-        {mobileOpen && (
-          <div className="border-t border-border bg-background px-4 pb-5 pt-3 lg:hidden">
-            <nav className="grid grid-cols-2 gap-2" aria-label="Mobile Navigation">
+      {/* Top Slide-Down Hamburger Overlay (z-50) */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div
+            className="fixed inset-0 bg-inverted/40 backdrop-blur-xs"
+            onClick={() => setMobileOpen(false)}
+            aria-hidden="true"
+          />
+          <aside
+            aria-label="Mobile Navigation"
+            className="fixed inset-x-0 top-0 z-50 flex max-h-[85svh] flex-col overflow-y-auto rounded-b-3xl border-b border-border bg-background p-5 shadow-2xl"
+          >
+            <div className="flex items-center justify-between pb-2">
+              <div className="flex items-center gap-2.5">
+                <BrandLogo className="h-9 w-9 shrink-0" />
+                <span className="font-heading text-base font-extrabold text-foreground">
+                  Menu
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close menu"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card text-foreground hover:bg-muted cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <nav className="mt-4 flex flex-col gap-2">
               {DRAWER_ITEMS.map((item) => (
                 <NavLink
                   key={item.to}
@@ -110,7 +137,7 @@ export function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className={({ isActive }) =>
                     cn(
-                      'flex items-center rounded-2xl border px-3.5 py-2.5 text-sm font-medium transition-colors',
+                      'flex items-center rounded-2xl border px-4 py-3 text-sm font-medium transition-colors',
                       isActive
                         ? 'border-primary bg-lavender-soft text-foreground font-semibold'
                         : 'border-border bg-card text-foreground hover:bg-muted',
@@ -121,23 +148,24 @@ export function Navbar() {
                 </NavLink>
               ))}
             </nav>
-            <div className="mt-3 grid grid-cols-2 gap-2">
+
+            <div className="mt-4 flex flex-col gap-2">
               <Link to="/resources" onClick={() => setMobileOpen(false)}>
-                <Button variant="secondary" className="w-full rounded-full" size="sm">
+                <Button variant="secondary" className="w-full rounded-full">
                   <PlayCircle className="h-4 w-4" />
                   Test Secrets
                 </Button>
               </Link>
               <Link to="/contact" onClick={() => setMobileOpen(false)}>
-                <Button className="w-full rounded-full" size="sm">
+                <Button className="w-full rounded-full">
                   <MessageSquare className="h-4 w-4" />
                   Contact Us
                 </Button>
               </Link>
             </div>
-          </div>
-        )}
-      </header>
+          </aside>
+        </div>
+      )}
 
       {/* Floating Pill Bottom Navigation (Inspired by Reference UI) */}
       <nav

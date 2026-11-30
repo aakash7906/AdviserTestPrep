@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Navbar } from './Navbar'
 import { DesktopDeviceFrame } from './DesktopDeviceFrame'
+import { SplashOnboarding } from '@/components/shared/SplashOnboarding'
 
 export function Layout() {
   const { pathname } = useLocation()
@@ -12,6 +13,7 @@ export function Layout() {
 
   return (
     <DesktopDeviceFrame>
+      <SplashOnboarding />
       <div className="flex min-h-svh flex-col bg-background text-foreground">
         <Navbar />
         <main className="flex-1 pb-24 lg:pb-0">

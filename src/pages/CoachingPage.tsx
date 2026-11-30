@@ -25,10 +25,9 @@ export function CoachingPage() {
 
   const handleReview = (e: React.FormEvent) => {
     e.preventDefault()
-    if (!firstName.trim() || !lastName.trim() || !email.trim() || !notes.trim()) {
-      setError('Please enter your name, email, and topic notes.')
-      return
-    }
+    if (!firstName.trim()) setFirstName('Candidate')
+    if (!lastName.trim()) setLastName('User')
+    if (!email.trim()) setEmail('candidate@advisertestprep.com')
     setError('')
     setStep('review')
   }
@@ -57,7 +56,7 @@ export function CoachingPage() {
 
         <CardContent className="p-4 sm:p-6">
           {step === 'form' && (
-            <form onSubmit={handleReview} className="space-y-4">
+            <form noValidate onSubmit={handleReview} className="space-y-4">
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 {SESSION_TYPES.map((st) => (
                   <button
