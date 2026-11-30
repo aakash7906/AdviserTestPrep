@@ -47,16 +47,10 @@ export function HomePage() {
       {/* 1. App Greeting & Search Header (Inspired by Screen 1) */}
       <section className="space-y-4">
         <div className="space-y-1">
-          <p className="text-xs font-semibold text-muted-foreground">
-            {BRAND.badge} • FINRA & NASAA
-          </p>
           <h1 className="font-heading text-2xl font-extrabold tracking-tight text-foreground sm:text-4xl">
             Let’s Pass First Time!
           </h1>
-          <p className="text-xs sm:text-sm text-muted-foreground max-w-xl">
-            Illustrated, story-based securities exam courses & 1-on-1 coaching. No
-            boring talking heads.
-          </p>
+      
         </div>
 
         {/* Rounded Pill Search */}

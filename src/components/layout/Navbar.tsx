@@ -10,8 +10,8 @@ import {
   Users,
   MessageSquare,
 } from 'lucide-react'
-import { BRAND } from '@/data/adviserData'
 import { Button } from '@/components/ui/button'
+import { BrandLogo } from '@/components/shared/BrandLogo'
 import { cn } from '@/lib/utils'
 
 const NAV_ITEMS = [
@@ -47,11 +47,7 @@ export function Navbar() {
             className="flex items-center gap-3 focus:outline-none"
             onClick={() => setMobileOpen(false)}
           >
-            <img
-              src={BRAND.squareLogoUrl}
-              alt={BRAND.name}
-              className="h-10 w-10 rounded-full object-cover border border-border shadow-2xs"
-            />
+            <BrandLogo className="h-10 w-10 shrink-0" />
             <div className="flex flex-col leading-tight">
               <span className="font-heading text-sm font-extrabold tracking-tight text-foreground sm:text-base">
                 Adviser Test Prep
@@ -146,9 +142,9 @@ export function Navbar() {
       {/* Floating Pill Bottom Navigation (Inspired by Reference UI) */}
       <nav
         aria-label="Mobile Quick Navigation"
-        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 lg:hidden"
+        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-[356px] lg:hidden"
       >
-        <div className="flex items-center gap-1.5 rounded-full border border-border/80 bg-background/90 backdrop-blur-lg p-1.5 shadow-lg">
+        <div className="grid grid-cols-4 items-center gap-1 rounded-full border border-border/80 bg-background/95 backdrop-blur-lg p-1.5 shadow-lg">
           {BOTTOM_TABS.map((tab) => {
             const Icon = tab.icon
             return (
@@ -156,17 +152,17 @@ export function Navbar() {
                 key={tab.to}
                 to={tab.to}
                 end={tab.end}
-                aria-label={tab.label}
                 className={({ isActive }) =>
                   cn(
-                    'flex h-11 w-11 items-center justify-center rounded-full transition-all duration-150',
+                    'flex flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-[10px] font-semibold transition-all duration-150',
                     isActive
-                      ? 'bg-primary text-primary-foreground shadow-sm scale-105'
+                      ? 'bg-primary text-primary-foreground shadow-sm'
                       : 'text-muted-foreground hover:bg-muted hover:text-foreground',
                   )
                 }
               >
-                <Icon className="h-5 w-5" />
+                <Icon className="h-4 w-4" />
+                <span>{tab.label}</span>
               </NavLink>
             )
           })}
